@@ -1,6 +1,7 @@
 import { useState } from "react";
 import WeatherChart from "./components/WeatherChart";
 import { CIUDADES } from "./data/ciudades";
+import PopulationChart from "./components/PopulationChart";
 
 const RANGOS = [7, 14, 30, 60];
 
@@ -47,6 +48,7 @@ export default function App() {
         ciudad={ciudad.nombre}
         dias={dias}
       />
+      <PopulationChart />
     </main>
   );
 }
