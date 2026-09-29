@@ -9,6 +9,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { POBLACION_REGIONES } from "../data/poblacionRegiones";
+import Card from "./Card";
 
 type Orden = "poblacion" | "norte-sur";
 
@@ -23,31 +24,26 @@ export default function PopulationChart() {
   const formatear = (n: number) => n.toLocaleString("es-CL");
 
   return (
-    <section style={{ marginTop: 48 }}>
-      <h2>Población por región (Censo 2017)</h2>
-
-      <label>
-        Ordenar por:{" "}
-        <select
-          value={orden}
-          onChange={(e) => setOrden(e.target.value as Orden)}
-        >
-          <option value="poblacion">Población (mayor a menor)</option>
-          <option value="norte-sur">Geográfico (norte a sur)</option>
+    <Card
+      titulo="Población por región (Censo 2017)"
+      acciones={
+        <select value={orden} onChange={(e) => setOrden(e.target.value as Orden)}>
+          <option value="poblacion">Mayor a menor</option>
+          <option value="norte-sur">Norte a sur</option>
         </select>
-      </label>
-
-      <div style={{ width: "100%", height: 520, marginTop: 16 }}>
+      }
+    >
+      <div className="chart-box">
         <ResponsiveContainer>
-          <BarChart data={datos} layout="vertical" margin={{ left: 40 }}>
+          <BarChart data={datos} layout="vertical" margin={{ left: 10 }}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis type="number" tickFormatter={formatear} />
-            <YAxis type="category" dataKey="region" width={140} />
+            <XAxis type="number" tickFormatter={formatear} tick={{ fontSize: 12 }} />
+            <YAxis type="category" dataKey="region" width={120} tick={{ fontSize: 12 }} />
             <Tooltip formatter={(v: number) => [formatear(v), "Habitantes"]} />
             <Bar dataKey="poblacion" fill="#3e63dd" />
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </section>
+    </Card>
   );
 }
