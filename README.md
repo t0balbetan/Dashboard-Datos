@@ -2,8 +2,6 @@
 
 Dashboard web con gráficos interactivos que muestran datos reales: temperaturas de ciudades de Chile y población por región.
 
-**Demo:** [TU-PROYECTO.vercel.app](https://TU-PROYECTO.vercel.app)
-
 ## Qué incluye
 
 - Gráfico de temperaturas máximas y mínimas con selector de ciudad y rango de días
