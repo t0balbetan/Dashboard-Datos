@@ -5,12 +5,13 @@ import KpiCard from "./components/KpiCard";
 import { CIUDADES } from "./data/ciudades";
 import { POBLACION_REGIONES } from "./data/poblacionRegiones";
 import { useWeather } from "./hooks/useWeather";
+import { useTheme } from "./hooks/useTheme";
 
 const RANGOS = [7, 14, 30, 60];
 
 const TOTAL_POBLACION = POBLACION_REGIONES.reduce((s, r) => s + r.poblacion, 0);
 const REGION_TOP = POBLACION_REGIONES.reduce((a, b) =>
-  b.poblacion > a.poblacion ? b : a
+  b.poblacion > a.poblacion ? b : a,
 );
 
 const formatearFecha = (fecha: string) =>
@@ -24,7 +25,8 @@ export default function App() {
   const [dias, setDias] = useState(14);
 
   const ciudad = CIUDADES.find((c) => c.nombre === ciudadNombre)!;
-  const { data, loading, error } = useWeather(ciudad.lat, ciudad.lon, dias);
+  const { tema, alternar } = useTheme();
+  const { data, loading, error, reintentar } = useWeather(ciudad.lat, ciudad.lon, dias);
 
   const kpis = useMemo(() => {
     if (data.length === 0) return null;
@@ -41,17 +43,30 @@ export default function App() {
         <div className="filters">
           <label>
             Ciudad:
-            <select value={ciudadNombre} onChange={(e) => setCiudadNombre(e.target.value)}>
+            <select
+              value={ciudadNombre}
+              onChange={(e) => setCiudadNombre(e.target.value)}
+            >
               {CIUDADES.map((c) => (
-                <option key={c.nombre} value={c.nombre}>{c.nombre}</option>
+                <option key={c.nombre} value={c.nombre}>
+                  {c.nombre}
+                </option>
               ))}
             </select>
           </label>
+          <button className="theme-toggle" onClick={alternar}>
+            {tema === "dark" ? "☀️ Claro" : "🌙 Oscuro"}
+          </button>
           <label>
             Rango:
-            <select value={dias} onChange={(e) => setDias(Number(e.target.value))}>
+            <select
+              value={dias}
+              onChange={(e) => setDias(Number(e.target.value))}
+            >
               {RANGOS.map((r) => (
-                <option key={r} value={r}>Últimos {r} días</option>
+                <option key={r} value={r}>
+                  Últimos {r} días
+                </option>
               ))}
             </select>
           </label>
@@ -82,7 +97,14 @@ export default function App() {
       </div>
 
       <div className="charts">
-        <WeatherChart data={data} loading={loading} error={error} ciudad={ciudad.nombre} dias={dias} />
+        <WeatherChart
+          data={data}
+          loading={loading}
+          error={error}
+          ciudad={ciudad.nombre}
+          dias={dias}
+          onRetry={reintentar}
+        />
         <PopulationChart />
       </div>
     </div>

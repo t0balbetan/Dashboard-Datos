@@ -5,6 +5,7 @@ export function useWeather(lat: number, lon: number, dias = 14) {
   const [data, setData] = useState<WeatherPoint[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [intento, setIntento] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -35,10 +36,14 @@ export function useWeather(lat: number, lon: number, dias = 14) {
       .catch((e) => {
         if (e.name !== "AbortError") setError(e.message);
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
 
     return () => controller.abort();
-  }, [lat, lon, dias]);
+  }, [lat, lon, dias, intento]);
 
-  return { data, loading, error };
+  const reintentar = () => setIntento((i) => i + 1);
+
+  return { data, loading, error, reintentar };
 }

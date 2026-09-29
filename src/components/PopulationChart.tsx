@@ -39,7 +39,7 @@ export default function PopulationChart() {
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis type="number" tickFormatter={formatear} tick={{ fontSize: 12 }} />
             <YAxis type="category" dataKey="region" width={120} tick={{ fontSize: 12 }} />
-            <Tooltip formatter={(v: number) => [formatear(v), "Habitantes"]} />
+            <Tooltip formatter={(v) => [formatear(Number(v)), "Habitantes"]} />
             <Bar dataKey="poblacion" fill="#3e63dd" />
           </BarChart>
         </ResponsiveContainer>

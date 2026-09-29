@@ -17,13 +17,30 @@ interface Props {
   error: string | null;
   ciudad: string;
   dias: number;
+  onRetry: () => void;
 }
 
-export default function WeatherChart({ data, loading, error, ciudad, dias }: Props) {
+export default function WeatherChart({
+  data,
+  loading,
+  error,
+  ciudad,
+  dias,
+  onRetry,
+}: Props) {
   return (
     <Card titulo={`Temperaturas en ${ciudad} (últimos ${dias} días)`}>
-      {loading && <p>Cargando datos del clima...</p>}
-      {error && <p>No se pudieron cargar los datos: {error}</p>}
+      {loading && <div className="skeleton chart-box" />}
+
+      {error && (
+        <div className="error-box">
+          <span>No se pudieron cargar los datos: {error}</span>
+          <button className="theme-toggle" onClick={onRetry}>
+            Reintentar
+          </button>
+        </div>
+      )}
+
       {!loading && !error && (
         <div className="chart-box">
           <ResponsiveContainer>

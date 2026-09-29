@@ -4,17 +4,16 @@
   --text: #1c2024;
   --muted: #667085;
   --border: #e4e7ec;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111318;
-    --card: #1b1e25;
-    --text: #edeef0;
-    --muted: #9aa1ad;
-    --border: #2a2e37;
-  }
+:root[data-theme="dark"] {
+  --bg: #111318;
+  --card: #1b1e25;
+  --text: #edeef0;
+  --muted: #9aa1ad;
+  --border: #2a2e37;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -84,3 +83,44 @@ body {
 @media (max-width: 520px) {
   .charts { grid-template-columns: 1fr; }
 }
+
+.theme-toggle {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.theme-toggle:hover { border-color: var(--muted); }
+
+.skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--border) 25%, var(--bg) 50%, var(--border) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #e5484d;
+  border-radius: 8px;
+}
+
+.recharts-cartesian-grid line { stroke: var(--border); }
+.recharts-cartesian-axis-tick-value { fill: var(--muted); }
+.recharts-default-tooltip {
+  background-color: var(--card) !important;
+  border-color: var(--border) !important;
+}
+.recharts-tooltip-label { color: var(--text); }
+.recharts-legend-item-text { color: var(--text) !important; }
