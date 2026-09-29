@@ -1,32 +1,30 @@
-# React + TypeScript + Vite
+# Dashboard de datos
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Dashboard web con gráficos interactivos que muestran datos reales: temperaturas de ciudades de Chile y población por región.
 
-Currently, two official plugins are available:
+**Demo:** [TU-PROYECTO.vercel.app](https://TU-PROYECTO.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Qué incluye
 
-## React Compiler
+- Gráfico de temperaturas máximas y mínimas con selector de ciudad y rango de días
+- Gráfico de población por región de Chile
+- Tarjetas con métricas clave
+- Modo claro y oscuro
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the Oxlint configuration
+React, TypeScript, Vite y Recharts.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Fuentes de datos
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- Clima: [Open-Meteo](https://open-meteo.com)
+- Población: INE Chile, Censo 2017
+
+## Cómo ejecutarlo
+
+```bash
+git clone https://github.com/TU-USUARIO/dashboard-datos.git
+cd dashboard-datos
+npm install
+npm run dev
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
